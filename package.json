@@ -1,0 +1,28 @@
+{
+  "name": "neo-amber",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "node preview/server.mjs",
+    "watch": "tsdown --watch"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@tsdown/css": "^0.23.10",
+    "flowchart.js": "^1.18.1",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.1.0",
+    "markdown-it-footnote": "^4.1.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-sub": "^2.0.0",
+    "markdown-it-sup": "^2.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "markdown-it-texmath": "^1.0.0",
+    "mermaid": "^13.0.0",
+    "rolldown": "1.5.1",
+    "tsdown": "^0.23.10"
+  },
+  "packageManager": "pnpm@12.15.0"
+}

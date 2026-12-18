@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Amber · 主题预览</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0 }
+  #typora-sidebar { width: 242px; position: fixed; inset: 0 auto 0 0; overflow: auto; z-index: 1; font-size: 14px }
+  .sidebar-tabs { display: flex; margin: 24px 0 12px }
+  .sidebar-tab { flex: 1; text-align: center; line-height: 40px }
+  .file-node-background { position: absolute; height: 29px; z-index: -1 }
+  .file-node-content { padding-left: 20px; line-height: 29px }
+  a.file-node-content { padding-left: 38px }
+  nav { margin: 24px 12px }
+  nav a { text-decoration: none; color: inherit; display: block; padding: 4px 8px; border-radius: 5px }
+  main { margin-left: 242px }
+  figure { margin: 0 }
+  pre { white-space: pre-wrap }
+  input { cursor: pointer }
+  .file-node-content { display: block; text-decoration: none; color: inherit }
+  .hljs-keyword { color: #7231b7 }
+  .hljs-string { color: #00694c }
+  .hljs-number { color: #ae3900 }
+  .hljs-title { color: #005abb }
+  .md-fences code { white-space: pre-wrap; overflow-wrap: anywhere }
+  .numbered code { display: block; padding-left: 3em !important }
+  .numbered .line { display: block; position: relative }
+  .numbered .line:before { content: attr(data-line); position: absolute; left: -3em; width: 2em; color: #766124; border-right: 1px solid #ccb967 }
+  .mobile { display: none }
+  @media (max-width: 790px) { .mobile { display:flex; gap:1em; padding:12px } }
+  eqn { display:block; overflow-x:auto }
+  #write .md-alert .md-alert-text { display:block }
+  #write .md-alert br:first-of-type { display:none }
+  @media (max-width: 790px) { #typora-sidebar { display: none } main { margin: 0 } }
+</style>
+<link id="theme" rel="stylesheet" href="/theme.css">
+<aside id="typora-sidebar">
+  <div class="sidebar-tabs"><div class="sidebar-tab">文件</div></div>
+  <div class="file-tree-node"><div class="file-node-background"></div><div class="file-node-content">⌄　docs</div></div>
+  <div class="file-tree-node"><div class="file-node-background"></div><a class="file-node-content" href="/">Amber.md</a></div>
+  <div class="file-tree-node"><div class="file-node-background"></div><a class="file-node-content" href="/extensions">Extensions.md</a></div>
+  <div class="sidebar-tabs"><div class="sidebar-tab">大纲</div></div>
+  <nav></nav>
+</aside>
+<main><div class="mobile"><a href="/">基础示例</a><a href="/extensions">扩展示例</a></div><article id="write"><!-- sample --></article></main>
+<script>
+  document.querySelectorAll('#write h1, #write h2, #write h3').forEach((h, i) => {
+    const link = document.createElement('a')
+    h.id = 'heading-' + i
+    link.href = '#' + h.id
+    link.className = 'outline-item'
+    link.style.paddingLeft = (Number(h.tagName[1]) - 1) * 12 + 8 + 'px'
+    link.textContent = h.textContent
+    document.querySelector('nav').append(link)
+  })
+  document.querySelector('a[href="' + location.pathname + '"]').parentElement.classList.add('active')
+  for (const eq of document.querySelectorAll('eqn')) eq.parentElement.className = 'md-math-block'
+  for (const quote of document.querySelectorAll('blockquote')) {
+    const title = quote.querySelector('p')?.firstChild
+    const match = title?.textContent.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/)
+    if (!match) continue
+    const alert = document.createElement('div')
+    alert.className = 'md-alert md-alert-' + match[1].toLowerCase()
+    const tag = document.createElement('span')
+    tag.className = 'md-alert-text'
+    tag.textContent = match[1]
+    title.replaceWith(tag, title.textContent.slice(match[0].length))
+    alert.append(...quote.childNodes)
+    quote.replaceWith(alert)
+  }
+  if (location.pathname === '/extensions') {
+    for (const code of document.querySelectorAll('pre code')) {
+      code.parentElement.classList.add('numbered')
+      code.innerHTML = code.innerHTML.split('\n').map((line, i) =>
+        '<span class="line" data-line="' + (i + 1) + '">' + line + '</span>').join('')
+    }
+  }
+  for (const table of document.querySelectorAll('table')) {
+    const figure = document.createElement('figure')
+    table.replaceWith(figure)
+    figure.append(table)
+  }
+  for (const box of document.querySelectorAll('li > input[type=checkbox]')) {
+    const li = box.parentElement
+    li.className = 'md-task-list-item task-list-item'
+    li.parentElement.className = 'task-list'
+    const label = document.createElement('p')
+    while (box.nextSibling && !box.nextSibling.matches?.('ul,ol')) label.append(box.nextSibling)
+    box.after(label)
+    box.disabled = false
+    box.setAttribute('aria-label', label.textContent.trim())
+    box.onchange = () => {
+      box.toggleAttribute('checked', box.checked)
+      li.classList.toggle('task-list-done', box.checked)
+    }
+    box.onchange()
+  }
+  new EventSource('/events').onmessage = ({data}) => {
+    if (data === 'css') document.querySelector('#theme').href = '/theme.css?' + Date.now()
+    else location.reload()
+  }
+</script>
+<script type="module">
+  const panels = document.querySelectorAll('.md-diagram-panel')
+  if (panels.length) {
+    await import('/flow.js')
+    await import('/mermaid.js')
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral' })
+    for (const [i, panel] of panels.entries()) {
+      const source = panel.textContent.trim()
+      panel.id = 'panel' + i
+      panel.textContent = ''
+      try {
+        if (panel.dataset.lang === 'flow') {
+          window.flowchart.parse(source).drawSVG(panel.id, { 'line-width': 2, fill: '#ffbf00' })
+        } else {
+          const graph = panel.dataset.lang === 'sequence' ? 'sequenceDiagram\n' + source : source
+          panel.innerHTML = (await mermaid.render('diagram' + i, graph)).svg
+        }
+      } catch (error) {
+        panel.textContent = source
+        console.error(error)
+      }
+    }
+  }
+</script>
+</html>

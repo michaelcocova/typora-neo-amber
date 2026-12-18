@@ -1,0 +1,51 @@
+/* Typora positions inputs absolutely. Reserve the gutter on each task
+   so nested lists and wrapped lines follow their own text column. */
+#write :is(ul, ol).task-list { padding-left: 0; }
+#write :is(.md-task-list-item, .task-list-item, li:has(> input[type="checkbox"])) {
+  position: relative;
+  padding-left: 1.75em;
+  list-style: none;
+}
+#write input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  box-sizing: border-box;
+  font: inherit;
+  width: 1.1em;
+  height: 1.1em;
+  padding: 0;
+  margin: 0 .35em 0 0;
+  vertical-align: -.16em;
+  border: var(--line);
+  border-radius: 4px;
+  background: white;
+  box-shadow: var(--shadow);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+#write li > input[type="checkbox"] {
+  position: absolute;
+  top: .375em;
+  left: 0;
+  margin: 0;
+}
+/* Editor, serialized Markdown and exported HTML expose different states. */
+#write input[type="checkbox"]:is(:checked, [checked]),
+#write .task-list-done > input[type="checkbox"] {
+  background: var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7l3 3 7-7' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#write .task-list-done > p,
+#write li > input[type="checkbox"]:is(:checked, [checked]) ~ p {
+  color: #655c43;
+  text-decoration: line-through;
+}
+#write input[type="checkbox"]:disabled { opacity: 1; cursor: default; }
+#write input[type="checkbox"]:focus-visible { outline: 2px solid #005abb; outline-offset: 3px; }
+@media (hover: hover) {
+  #write input[type="checkbox"]:enabled:hover { background-color: #ffdf7a; }
+  #write input[type="checkbox"]:enabled:active { transform: translate(2px, 2px); box-shadow: none; }
+}
+@media print {
+  #write input[type="checkbox"] { box-shadow: none; }
+}

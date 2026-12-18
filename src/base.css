@@ -1,0 +1,144 @@
+/* Neo Amber · Typora · https://neobrutalism.dev/r/styling/amber.json */
+:root {
+  --background: hsl(48, 96%, 89%);
+  --secondary-background: #fff;
+  --main: hsl(45, 100%, 50%);
+  --foreground: #000;
+  --border: #000;
+  --shadow: 2px 2px 0px 0px var(--border);
+  --radius-base: 10px;
+  --font-weight-base: 500;
+  --font-weight-heading: 700;
+  --line: 2px solid var(--border);
+  --side-bar-bg-color: var(--background);
+  --control-text-color: #15130e;
+  --active-file-bg-color: var(--main);
+  --active-file-text-color: #000;
+  --active-file-border-color: #000;
+  --select-text-bg-color: #a9dcff;
+  --select-text-font-color: #000;
+  --font-display: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --monospace: var(--font-mono);
+}
+html { font-size: 16px; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font: var(--font-weight-base) 1rem/1.85 var(--font-body);
+}
+#write {
+  font-family: var(--font-body);
+  box-sizing: border-box;
+  max-width: 880px;
+  margin: auto;
+  padding: 3rem clamp(20px, 5vw, 56px) 25vh;
+  overflow-wrap: break-word;
+}
+#write p { margin: .85em 0; }
+#write :is(h1,h2,h3,h4,h5,h6) {
+  color: #000;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.4;
+  margin: 1.25em 0 .5em;
+  break-after: avoid;
+}
+#write > :first-child { margin-top: 0; }
+#write h1, #write blockquote, #write table, #write .md-fences,
+#write .md-meta-block, #write .md-toc {
+  box-sizing: border-box;
+  background: var(--secondary-background);
+  border: var(--line);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow);
+}
+#write h1 {
+  font-size: 2.1em;
+  letter-spacing: -.025em;
+  padding: .45em 2.1em .45em .65em;
+  background: var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath stroke='black' stroke-width='5' d='M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M30 2.68L10 37.32M37.32 10L2.68 30'/%3E%3C/svg%3E") no-repeat right .65em center / 1em 1em;
+}
+#write h2 {
+  font-size: 1.55em;
+  border-left: .28em solid var(--main);
+  padding-left: .48em;
+}
+#write h3 { font-size: 1.28em; }
+#write h4 { font-size: 1.1em; }
+#write h5 { font-size: 1em; }
+#write h6 { font-size: .92em; color: #59491f; }
+#write strong, #write b, #write th, #write li::marker { font-weight: var(--font-weight-heading); }
+#write a {
+  color: #000;
+  text-decoration: underline 2px;
+  text-underline-offset: .21em;
+  background: linear-gradient(transparent 68%, var(--main) 68%);
+}
+#write a:hover, #write mark { background: var(--main); color: #000; }
+#write mark { padding: .05em .18em; }
+#write :is(blockquote,table,.md-fences,.md-toc,.md-meta-block) { margin: 1.1em 0; }
+/* Typora wraps tables in a figure. Apply spacing only once. */
+#write figure:has(> table) { margin: 1em 0; }
+#write figure > table { margin: 0; }
+#write :is(h2,h3,h4) + :is(figure,table,.md-fences) { margin-top: .65rem; }
+#write blockquote {
+  padding: .35em 1em;
+  border: 0;
+  border-left: 4px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  color: #15130e;
+  font-size: 1em;
+  background: transparent;
+}
+#write :is(blockquote,td,th,li) > :first-child { margin-top: 0; }
+#write :is(blockquote,td,th,li) > :last-child { margin-bottom: 0; }
+#write .md-toc, #write .md-meta-block { padding: 1em 1.25em; }
+#write hr { margin: 2em 0; height: 0; background: none; border: 0; border-top: var(--line); }
+#write :is(ul,ol) { padding-left: 1.6em; }
+#write li { margin: .28em 0; }
+#write table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95em; }
+#write :is(th,td) { border: 0; padding: .55em 1em; }
+#write :is(th,td) + :is(th,td) { border-left: var(--line); }
+#write tbody td { border-top: var(--line); }
+#write th { background: var(--main); }
+#write th:first-child { border-top-left-radius: calc(var(--radius-base) - 2px); }
+#write th:last-child { border-top-right-radius: calc(var(--radius-base) - 2px); }
+#write :is(code,kbd,pre,.md-fences,.CodeMirror,.md-meta-block),
+#typora-source :is(.CodeMirror,pre) {
+  font-family: var(--font-mono);
+}
+#write :is(code,kbd) {
+  background: white;
+  color: #19150d;
+  padding: .12em .38em;
+  border: 1.5px solid black;
+  border-radius: 5px;
+  font-size: .87em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+#write kbd { box-shadow: 0 2px #000; }
+#write .md-fences { padding: 1em 1.25em; font-size: .9em; line-height: 1.7; color: #141414; }
+#write .md-fences .CodeMirror { background: transparent; font-size: inherit; }
+#write pre code { border: none; background: none; padding: 0; font-size: inherit; }
+#write .cm-keyword { color: #7231b7; }
+#write .cm-string { color: #00694c; }
+#write .cm-number, #write .cm-atom { color: #ae3900; }
+#write .cm-comment { color: #666258; }
+#write .cm-def, #write .cm-property { color: #005abb; }
+#typora-source, #typora-source .CodeMirror { background: var(--background); color: #000; }
+#typora-source .cm-header { color: #824600; font-weight: 700; }
+@media screen and (max-width: 560px) {
+  #write { padding-top: 1.6em; }
+  #write h1 { font-size: 1.65em; }
+  #write :is(th,td) { padding: .45em; }
+}
+@media print {
+  body { background: white; }
+  #write { max-width: none; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #write :is(h1,blockquote,table,.md-fences,.md-meta-block,.md-toc) { box-shadow: none; }
+  #write tr { break-inside: avoid; }
+}

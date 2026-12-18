@@ -1,0 +1,61 @@
+#write :is(sub,sup) { font-size: .75em; line-height: 0; }
+#write mark { border-radius: 3px; }
+#write .md-alert {
+  --accent: #185da6;
+  background: white;
+  color: var(--foreground);
+  border: var(--line);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius-base);
+  padding: .75em 1em;
+  margin: 1em 0;
+}
+#write .md-alert-tip { --accent: #006749; }
+#write .md-alert-important { --accent: #7335aa; }
+#write .md-alert-warning { --accent: #995000; }
+#write .md-alert-caution { --accent: #ba243b; }
+#write .md-alert-text { color: var(--accent); font-weight: 700; }
+#write .md-alert > :first-child { margin-top: 0; }
+#write .md-alert > :last-child { margin-bottom: 0; }
+#write .md-alert p { margin: .25em 0; }
+#write :is(.md-math-block,.md-fences-advanced:not(.md-focus)) {
+  background: white;
+  border: var(--line);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow);
+  margin: 1.1em 0;
+  padding: .9em;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#write :is(.md-diagram-panel,.md-mathjax-preview,.md-math-container) {
+  text-align: center;
+  max-width: 100%;
+  overflow-x: auto;
+}
+#write .md-diagram-panel svg { max-width: 100%; height: auto; }
+#write .md-diagram-panel :is(.node rect,.actor,.labelBox) {
+  fill: var(--main);
+  stroke: var(--border);
+  stroke-width: 2px;
+}
+#write .md-diagram-panel :is(.nodeLabel,.actor text) { color: black; }
+#write .md-fences .CodeMirror-gutters { background: white; border-right: 1px solid #ccb967; }
+#write .md-fences .CodeMirror-linenumber { color: #766124; padding-right: .65em; }
+#write .md-fences .CodeMirror-wrap pre { overflow-wrap: anywhere; }
+#write p > img:only-child,
+#write p > .md-image:only-child:not(.md-img-error) img {
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-base);
+  border: var(--line);
+  box-shadow: var(--shadow);
+}
+#write :is(.footnotes,.footnotes-area) { font-size: .9em; }
+#write .md-footnote { color: #654600; background: var(--main); border-radius: 4px; }
+@media print {
+  #write :is(.md-math-block,.md-fences-advanced:not(.md-focus),p > img:only-child,.md-image img) {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,61 @@
+#typora-sidebar {
+  background: var(--side-bar-bg-color);
+  border-right: var(--line);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  --item-hover-bg-color: #ffe48f;
+  --control-text-hover-color: var(--foreground);
+}
+#typora-sidebar .sidebar-tabs {
+  background: transparent;
+  border-top: 0;
+  border-bottom: 1px solid #0003;
+  color: var(--foreground);
+}
+#typora-sidebar .sidebar-tab {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-heading);
+}
+#typora-sidebar .sidebar-footer {
+  background: var(--side-bar-bg-color);
+  border-top: var(--line);
+}
+/* Typora positions the background separately from the indented label. */
+#typora-sidebar .file-node-background {
+  box-sizing: border-box;
+  left: 8px;
+  width: calc(100% - 18px);
+  border-radius: var(--radius-base);
+}
+#typora-sidebar .file-node-content {
+  background: transparent;
+  min-height: 29px;
+  box-sizing: border-box;
+}
+#typora-sidebar .file-tree-node:has(> .file-node-content:hover) > .file-node-background,
+#typora-sidebar .file-list-item:hover,
+#typora-sidebar .outline-item:hover {
+  background: var(--item-hover-bg-color);
+}
+#typora-sidebar .file-tree-node.active > .file-node-background {
+  background: var(--main);
+  border: var(--line);
+  box-shadow: var(--shadow);
+}
+#typora-sidebar .file-tree-node.active > .file-node-content,
+#typora-sidebar .outline-item-active > .outline-item,
+#typora-sidebar .file-list-item.active .file-list-item-file-name {
+  font-weight: var(--font-weight-heading);
+  color: var(--foreground);
+}
+#typora-sidebar .outline-item-active > .outline-item,
+#typora-sidebar .file-list-item.active {
+  background: var(--main);
+  box-shadow: inset 3px 0 var(--border);
+}
+#typora-sidebar .ty-sidebar-search-input {
+  background: white;
+  color: var(--foreground);
+  border: var(--line);
+  border-radius: var(--radius-base);
+}
